@@ -1,0 +1,1 @@
+<?php Auth::requireLogin();$pdo=Database::connection();$products=$pdo->query('SELECT * FROM products ORDER BY category,name')->fetchAll();$loans=$pdo->query('SELECT * FROM loan_products ORDER BY name')->fetchAll();View::render('modules/settings/view',['title'=>'Settings','products'=>$products,'loans'=>$loans]);

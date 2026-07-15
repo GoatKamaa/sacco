@@ -1,0 +1,1 @@
+<?php Auth::requireLogin();$rows=Database::connection()->query('SELECT je.*,u.full_name creator FROM journal_entries je LEFT JOIN users u ON u.id=je.created_by ORDER BY je.id DESC LIMIT 200')->fetchAll();View::render('modules/accounting/list',['title'=>'Accounting','rows'=>$rows]);

@@ -1,0 +1,1 @@
+<?php Auth::requireLogin();$rows=Database::connection()->query('SELECT l.*,m.member_no,m.full_name,lp.name product_name FROM loans l JOIN members m ON m.id=l.member_id JOIN loan_products lp ON lp.id=l.loan_product_id ORDER BY l.id DESC LIMIT 200')->fetchAll();View::render('modules/loans/list',['title'=>'Loans','rows'=>$rows]);

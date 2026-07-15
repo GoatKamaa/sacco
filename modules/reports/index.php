@@ -1,0 +1,1 @@
+<?php Auth::requireLogin();$pdo=Database::connection();$trial=$pdo->query('SELECT c.code,c.name,COALESCE(SUM(jl.debit),0) debit,COALESCE(SUM(jl.credit),0) credit FROM chart_of_accounts c LEFT JOIN journal_lines jl ON jl.account_id=c.id GROUP BY c.id ORDER BY c.code')->fetchAll();View::render('modules/reports/view',['title'=>'Reports','trial'=>$trial]);

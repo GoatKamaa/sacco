@@ -1,0 +1,1 @@
+<?php Auth::requireLogin();$rows=Database::connection()->query('SELECT wc.*,m.member_no,m.full_name,wp.name product_name FROM welfare_claims wc JOIN members m ON m.id=wc.member_id JOIN welfare_products wp ON wp.id=wc.welfare_product_id ORDER BY wc.id DESC')->fetchAll();View::render('modules/welfare/list',['title'=>'Welfare','rows'=>$rows]);

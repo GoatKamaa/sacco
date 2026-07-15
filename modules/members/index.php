@@ -1,0 +1,1 @@
+<?php Auth::requireLogin(); $q=trim((string)input('q','')); $stmt=Database::connection()->prepare("SELECT * FROM members WHERE member_no LIKE ? OR full_name LIKE ? OR national_id LIKE ? ORDER BY id DESC LIMIT 200"); $like="%$q%";$stmt->execute([$like,$like,$like]); View::render('modules/members/list',['title'=>'Members','members'=>$stmt->fetchAll(),'q'=>$q]);
